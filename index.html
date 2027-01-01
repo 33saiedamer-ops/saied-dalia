@@ -1,82 +1,93 @@
-.container {
-        width: 100%;
-        max-width: 400px;
-        background: #ffffff;
-        padding: 40px;
-        border-radius: 30px;
-        box-shadow: 0 10px 25px rgba(214, 122, 145, 0.2);
-        text-align: center;
-        border: 2px solid #fceef1;
-    }
+.login-container, .main-container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
 
-    h1 { font-family: 'Georgia', serif; margin-bottom: 10px; color: #d67a91; }
-    p { margin-bottom: 30px; color: #8c5364; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; }
+    input[type="text"], input[type="url"], textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
 
-    input[type="password"] {
-        width: 100%;
-        padding: 12px;
-        box-sizing: border-box;
-        border: 2px solid #ffd1dc;
-        border-radius: 15px;
-        margin-bottom: 20px;
-        text-align: center;
-        font-size: 16px;
-    }
-
-    button {
-        width: 100%;
-        padding: 12px;
-        background-color: #d67a91;
-        color: white;
-        border: none;
-        border-radius: 15px;
-        cursor: pointer;
-        font-size: 16px;
-        font-weight: bold;
-        transition: background 0.3s;
-    }
-
-    button:hover { background-color: #c4647c; }
-
-    /* المحتوى المخفي */
-    #secret-content {
-        display: none;
-        margin-top: 30px;
-        padding: 20px;
-        background: #faf2f4;
-        border-radius: 20px;
-        animation: fadeIn 1s;
-    }
-
-    @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
-</style><div class="container" id="login-screen">
-    <h3>مرحباً بكِ</h3>
-    <p>هذه الصفحة محمية. اكتبي كلمة السر للفتح.</p>
+    button { background-color: #b35968; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; }
     
-    <input type="password" id="passwordInput" placeholder="أدخلي كلمة السر هنا...">
-    <button onclick="checkPassword()">فتح المفاجأة ♥</button>
+    #album-container { display: none; margin-top: 20px; }
+
+    .page { position: relative; width: 100%; height: 400px; }
+    
+    .page-content { position: absolute; inset: 0; background: #fff; padding: 20px; box-sizing: border-box; }
+
+    .login-screen { text-align: center; padding-top: 40px; }
+    
+    .login-input { width: 200px; padding: 8px; margin-bottom: 10px; }
+
+    .hidden { display: none; }
+</style><div class="login-container" id="login-Screen">
+    <h1>ألبوم الذكريات</h1>
+    <p>أدخل كلمة السر لفتح الألبوم</p>
+    <input type="password" id="passwordInput" class="login-input" placeholder="كلمة السر...">
+    <br>
+    <button onclick="checkPassword()">فتح</button>
+    <p id="errorMsg" style="color: red; display: none;">كلمة السر غير صحيحة</p>
 </div>
 
-<div class="container" id="secret-content">
-    <h1>إلى الشخص المفضل لي</h1>
-    <p>
-        تغلبني الكلمات أحياناً في وصف ما تعنيه لي. 
-        وجودك يجعل كل شيء أفضل، وممتن لكل لحظة نتشاركها معاً.
-    </p>
+<div class="main-container" id="album-container">
+    <!-- لوحة التحكم -->
+    <div>
+        <h2>إضافة محتوى</h2>
+        <div class="form-group">
+            <label>النص:</label>
+            <textarea id="textInput" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+            <label>رابط الصورة:</label>
+            <input type="url" id="imageInput">
+        </div>
+        <div class="form-group">
+            <label>رابط الأغنية (يوتيوب):</label>
+            <input type="url" id="audioInput">
+        </div>
+        <button onclick="addContent()">إضافة للألبوم</button>
+    </div>
+
+    <hr style="margin: 30px 0;">
+
+    <!-- عرض الصفحات -->
+    <div id="pages-container">
+        <h3 id="emptyMsg">لم يتم إضافة محتوى بعد.</h3>
+    </div>
 </div>
 
 <script>
+    const correctPassword = "love"; // يمكنك تغييرها من هنا
+    let pagesCount = 0;
+
     function checkPassword() {
-        const password = document.getElementById('passwordInput').value;
-        // يمكنك تغيير كلمة السر من هنا
-        if (password.toLowerCase() === 'love') {
-            document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('secret-content').style.display = 'block';
+        const input = document.getElementById("passwordInput").value;
+        if (input === correctPassword) {
+            document.getElementById("login-Screen").style.display = "none";
+            document.getElementById("album-container").style.display = "block";
         } else {
-            alert('كلمة السر غير صحيحة، حاولي مرة أخرى ♥');
+            document.getElementById("errorMsg").style.display = "block";
         }
+    }
+
+    function addContent() {
+        const text = document.getElementById("textInput").value;
+        const image = document.getElementById("imageInput").value;
+        const audio = document.getElementById("audioInput").value;
+
+        if (!text && !image && !audio) return;
+
+        document.getElementById("emptyMsg").style.display = "none";
+        pagesCount++;
+
+        const page = document.createElement("div");
+        page.className = "page";
+        
+        let contentHtml = `<h4>الصفحة ${pagesCount}</h4>`;
+        if (text) contentHtml +=iner { max-width:         if (image) contentHtml +=ner { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-ra        if (audio) contentHtml +=ner { max-width: 800px; margin: 0 auto; background: #fff; paddi
+        page.innerHTML = contentHtml;
+        document.getElementById("pages-container").appendChild(page);
+        
+        // مسح الحقول
+        document.getElementById("textInput").value = "";
+        document.getElementById("imageInput").value = "";
+        document.getElementById("audioInput").value = "";
     }
 </script>
