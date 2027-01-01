@@ -1,147 +1,82 @@
-body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        background-color: var(--bg-color);
-        color: var(--text-color);
-        margin: 0;
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .container {
+.container {
         width: 100%;
-        max-width: 600px;
-        background: var(--card-bg);
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        max-width: 400px;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 10px 25px rgba(214, 122, 145, 0.2);
+        text-align: center;
+        border: 2px solid #fceef1;
     }
 
-    h1 { text-align: center; color: var(--accent-color); }
-    
-    .control-group {
-        margin-bottom: 20px;
-        border-bottom: 1px solid #eee;
-        padding-bottom: 15px;
-    }
+    h1 { font-family: 'Georgia', serif; margin-bottom: 10px; color: #d67a91; }
+    p { margin-bottom: 30px; color: #8c5364; }
 
-    label { display: block; margin-bottom: 8px; font-weight: bold; }
-    
-    input[type="text"], textarea {
+    input[type="password"] {
         width: 100%;
-        padding: 10px;
+        padding: 12px;
         box-sizing: border-box;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        margin-bottom: 10px;
+        border: 2px solid #ffd1dc;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 16px;
     }
 
     button {
-        padding: 10px 20px;
-        background-color: var(--accent-color);
+        width: 100%;
+        padding: 12px;
+        background-color: #d67a91;
         color: white;
         border: none;
-        border-radius: 6px;
+        border-radius: 15px;
         cursor: pointer;
-        width: 100%;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background 0.3s;
     }
 
-    button:hover { opacity: 0.9; }
+    button:hover { background-color: #c4647c; }
 
-    /* منطقة العرض */
-    #content-area {
-        margin-top: 20px;
-        padding: 15px;
-        border: 2px dashed #ddd;
-        border-radius: 8px;
-        min-height: 100px;
+    /* المحتوى المخفي */
+    #secret-content {
+        display: none;
+        margin-top: 30px;
+        padding: 20px;
+        background: #faf2f4;
+        border-radius: 20px;
+        animation: fadeIn 1s;
     }
 
-    #content-area img {
-        max-width: 100%;
-        border-radius: 6px;
-        margin-top: 10px;
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
     }
+</style><div class="container" id="login-screen">
+    <h3>مرحباً بكِ</h3>
+    <p>هذه الصفحة محمية. اكتبي كلمة السر للفتح.</p>
+    
+    <input type="password" id="passwordInput" placeholder="أدخلي كلمة السر هنا...">
+    <button onclick="checkPassword()">فتح المفاجأة ♥</button>
+</div>
 
-    #content-area audio {
-        width: 100%;
-        margin-top: 10px;
-    }
-
-    .display-text {
-        white-space: pre-wrap;
-        margin: 10px 0;
-    }
-</style><div class="container">
-    <h1>لوحة التحكم في الموقع</h1>
-
-    <!-- التحكم في الديزاين والخلفية -->
-    <div class="control-group">
-        <label for="bgColor">لون الخلفية:</label>
-        <input type="color" id="bgColor" value="#f0f2f5">
-        
-        <label for="textColor">لون الخط:</label>
-        <input type="color" id="textColor" value="#333333">
-    </div>
-
-    <!-- إضافة نصوص -->
-    <div class="control-group">
-        <label for="textInput">اكتب المحتوى النصي:</label>
-        <textarea id="textInput" rows="3" placeholder="اكتب أي كلام هنا..."></textarea>
-    </div>
-
-    <!-- إضافة صور -->
-    <div class="control-group">
-        <label for="imageInput">اختر صورة:</label>
-        <input type="file" id="imageInput" accept="image/*">
-    </div>
-
-    <!-- إضافة صوت -->
-    <div class="control-group">
-        <label for="audioInput">اختر ملف صوتي:</label>
-        <input type="file" id="audioInput" accept="audio/*">
-    </div>
-
-    <button onclick="updatePage()">تحديث الصفحة</button>
-
-    <!-- منطقة العرض النهائية -->
-    <div id="content-area">
-        <h3>المحتوى المعروض:</h3>
-        <div id="displayText" class="display-text"></div>
-        <img id="displayImage" src="" alt="" style="display:none;">
-        <audio id="displayAudio" src="" controls style="display:none;"></audio>
-    </div>
+<div class="container" id="secret-content">
+    <h1>إلى الشخص المفضل لي</h1>
+    <p>
+        تغلبني الكلمات أحياناً في وصف ما تعنيه لي. 
+        وجودك يجعل كل شيء أفضل، وممتن لكل لحظة نتشاركها معاً.
+    </p>
 </div>
 
 <script>
-    function updatePage() {
-        // تحديث الألوان
-        document.documentElement.style.setProperty('--bg-color', document.getElementById('bgColor').value);
-        document.documentElement.style.setProperty('--text-color', document.getElementById('textColor').value);
-
-        // تحديث النص
-        const textContent = document.getElementById('textInput').value;
-        document.getElementById('displayText').innerText = textContent;
-
-        // تحديث الصورة
-        const imageFile = document.getElementById('imageInput').files[0];
-        if (imageFile) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = document.getElementById('displayImage');
-                img.src = e.target.result;
-                img.style.display = 'block';
-            }
-            reader.readAsDataURL(imageFile);
-        }
-
-        // تحديث الصوت
-        const audioFile = document.getElementById('audioInput').files[0];
-        if (audioFile) {
-            const audioUrl = URL.createObjectURL(audioFile);const audio = document.getElementById('displayAudio');
-            audio.src = audioUrl;
-            audio.style.display = 'block';
+    function checkPassword() {
+        const password = document.getElementById('passwordInput').value;
+        // يمكنك تغيير كلمة السر من هنا
+        if (password.toLowerCase() === 'love') {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('secret-content').style.display = 'block';
+        } else {
+            alert('كلمة السر غير صحيحة، حاولي مرة أخرى ♥');
         }
     }
 </script>
